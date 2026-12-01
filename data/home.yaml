@@ -155,13 +155,10 @@ install:
     note: "Then run rfswift. The script installs the CLI, the Workbench or both, and sets up Docker, Podman or Nix for you."
   - id: mac
     os: "mac"
-    label: "macOS (Homebrew / DMG)"
+    label: "macOS (DMG)"
     shell: "zsh"
     cmd: |-
-      # Homebrew: CLI and Workbench from the signed release
-      brew install --cask penthertz/rfswift/rfswift
-
-      # or the signed and notarized disk image
+      # Signed and notarized disk image: CLI and Workbench
       curl -LO https://github.com/PentHertz/RF-Swift/releases/latest/download/rfswift_Darwin_universal.dmg && open rfswift_Darwin_universal.dmg
     note: "In the disk image, drag the Workbench to Applications and run Install RF Swift CLI next to it. For USB radios on a Mac, use the Lima engine for containers or the Nix engine to run tools natively."
   - id: windows
@@ -217,7 +214,7 @@ faq:
   - q: "Do I have to download a whole toolbox image?"
     a: "No. A Nix environment in lazy mode installs nothing up front: each tool is fetched the first time you run it, then pinned. Use `--lazy` on the command line or tick **Lazy tools** in the Workbench. To try a single tool without creating anything: `rfswift env run sdr_light sdrpp`."
   - q: "Does it work on Windows and macOS?"
-    a: "Yes. On Windows, one installer sets up WSL 2, USB passthrough and the engine. On macOS, use Homebrew or the signed disk image, then pick your engine: Docker Desktop or Podman for containers, Lima when containers need your USB radio, or Nix to run the tools natively. See [known limits](/docs/guide/limitations/) for hardware specifics."
+    a: "Yes. On Windows, one installer sets up WSL 2, USB passthrough and the engine. On macOS, use the signed disk image or the install script, then pick your engine: Docker Desktop or Podman for containers, Lima when containers need your USB radio, or Nix to run the tools natively. See [known limits](/docs/guide/limitations/) for hardware specifics."
   - q: "Does it replace Kali, Parrot or DragonOS?"
     a: "No, and it isn't meant to. RF Swift runs on the system you already use, those distributions included, and adds tools next to them without touching their packages. Each job simply gets its own environment. [How they compare](/docs/comparisons/)."
   - q: "Do I need Python or other dependencies?"
