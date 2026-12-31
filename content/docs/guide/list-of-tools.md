@@ -43,10 +43,12 @@ Every image also has three tools for the checksum on a captured radio frame or a
 - `pycrc` writes C code for a CRC once you know its parameters, for example `pycrc --model crc-16-modbus --algorithm table-driven --generate c -o crc.c`.
 {{< /callout >}}
 
-{{< callout type="info" title="Binary data helpers in any image" >}}
+{{< callout type="info" title="Binary data, crypto and PDF helpers in any image" >}}
 - `ent` measures a file's entropy and randomness (`ent fw.bin`). Close to 8 bits per byte means compressed or encrypted data.
 - [fq](https://github.com/wader/fq) is jq for binary formats. It decodes ELF, pcap, protobuf, MessagePack, ZIP and about a hundred other formats into a tree you query with jq expressions: `fq . file`, `fq -d msgpack . blob`, `fq -i` for an interactive session.
 - [xortool](https://github.com/hellman/xortool) finds the key length and key of XOR-obfuscated data: `xortool -c 00 fw.bin` for binaries, `-c 20` for text. It writes the candidate plaintexts to `./xortool_out/`.
+- [gmpy2](https://github.com/aleaxit/gmpy) gives Python fast big-integer arithmetic for crypto scripts: `gmpy2.iroot(c, 3)` for a small-exponent RSA cube root, `gmpy2.invert`, `gmpy2.powmod`, `gmpy2.is_prime`.
+- `pdftotext` extracts the text of a PDF, such as a datasheet or a test report: `pdftotext -layout datasheet.pdf -`. `pdfinfo`, `pdfimages` and the other Poppler tools come with it.
 {{< /callout >}}
 
 ## Tools by image
@@ -175,7 +177,7 @@ It listens on `127.0.0.1:8080`. RF Swift's default host networking makes that re
 
 ### SDR hacks
 
-The `sdr_hacks` image builds on `sdr_light` and turns hardware that was never sold as an SDR into one: MediaTek Wi-Fi dongles and routers, ESP32 boards and the Semtech LR2021. It also carries alternative SDR firmware: fpv_capture turns an AntSDR E200 or E310 into an analog FPV video scanner.
+The `sdr_hacks` image builds on `sdr_light` and turns hardware that was never sold as an SDR into one: MediaTek Wi-Fi dongles and routers, ESP32 boards and the Semtech LR2021. It also carries alternative SDR firmware: fpv_capture turns an AntSDR E200 or E310 into an analog FPV video scanner, in colour since images v1.6.0.
 
 {{< csv-table "content/docs/guide/tools_for_sdr_hacks.csv" >}}
 
@@ -238,9 +240,9 @@ Without this capability, many Bluetooth tools will fail with permission errors w
 {{< callout type="info" >}}
 **Python Virtual Environments:**
 Some Bluetooth tools run in isolated Python environments:
-- **Mirage**: Python 3.10 venv at `/opt/mirage-env/`, run with `mirage`. scapy is held at 2.5.0 there, because newer scapy renamed HCI commands that Mirage's BLE code uses
+- **Mirage**: venv at `/opt/mirage-env/` on the system Python 3.14, run with `mirage`. Since images v1.6.0 it is [Mirage 1.3](https://github.com/PentHertz/mirage2), our port of RCayre's Mirage to current Python and scapy
 - **Bluing**: Python 3.10 venv at `/rftools/bluetooth/bluing/`, run with `bluing`
-- Both get Python 3.10 from `uv` on every architecture
+- Bluing gets its Python 3.10 from `uv` on every architecture
 
 **New in v3.0.0:** **Caeruleus**, a single Go binary covering the whole BLE assessment workflow on BlueZ (scan, GATT enumeration, read/write/notify, fuzzing and structured assessment with JSON/JSONL output), and **BlueSploit**, a Bluetooth exploitation framework. Both sit next to the existing **WhisperPair** exploit for CVE-2025-36911.
 

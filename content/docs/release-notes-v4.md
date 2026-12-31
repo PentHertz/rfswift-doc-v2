@@ -5,7 +5,7 @@ description: "The Nix engine, the Workbench, the remote agent, a resource-first 
 weight: 3
 ---
 
-RF Swift v4.0 is the biggest change since the project started. The current release is **v4.1.1**; what the releases after v4.0.2 added is in [Updates since v4.0.2](#updates-since-v402). v4.0 adds:
+RF Swift v4.0 is the biggest change since the project started. The current release is **v4.2.0**; what the releases after v4.0.2 added is in [Updates since v4.0.2](#updates-since-v402). v4.0 adds:
 
 - a native **Nix engine** that runs the tool sets without containers;
 - a desktop **Workbench** for assessments;
@@ -31,6 +31,30 @@ The same RF and hardware lab, now as containers **or** native environments, on y
 ## Updates since v4.0.2
 
 Update with `rfswift update` (see [update](/docs/commands/update/)). Newest first.
+
+### v4.2.0: a more capable and safer Workbench agent
+
+- **Long and interactive commands.** An agent's commands run as background jobs: `execute_command` answers after `wait_seconds` (60 s by default) with the output so far and a job ID, and `job_output`, `cancel_job` and `list_jobs` follow it up. Interactive sessions (`session_start`, `session_send`, `session_close`) drive programs that keep a prompt, such as pm3, bluetoothctl, gatttool, serial consoles, OpenOCD and gdb. Esc in the coding-agent CLI now cancels the running call.
+- **RF transmission gate and RF scope.** Commands that transmit (SDR TX, replay, Wi-Fi/802.15.4/BLE injection, rogue access points, cellular base stations) are refused unless **Allow commands that transmit RF** is on, and each one has to be declared with its purpose. A per-mission **RF scope** sets the transmit bands and the in-scope and excluded addresses: the agent can read it, and the gate enforces it.
+- **RF Swift skills and specialist agents.** Connecting an agent writes the RF Swift skills (mission workflow, findings, SDR setup, spectrum survey, Wi-Fi, BLE, IoT radios, RFID/NFC, hardware interfaces, firmware, CAN, cellular lab, IoT device and EN 18031 assessments) and six specialist subagents into the mission, for Claude Code, OpenCode, Codex, Kimi Code and Mistral Vibe. See [AI assistant](/docs/guide/ai-assistant/).
+- **Compliance mapping.** Findings carry weakness classes mapped to EN 18031 (Radio Equipment Directive), ETSI EN 303 645, the OWASP IoT Top 10 and IEC 62443-4-2, shown in the finding editor and in the report's compliance table. The tables are not yet reviewed against the standard texts.
+- **Agent findings are drafts**, marked AI in the list, and an agent can no longer change a finding you wrote or edited.
+- **Fixes.** The installer no longer takes a host with pacman installed, such as Fedora with `arch-install-scripts`, for Arch ([#91](https://github.com/PentHertz/RF-Swift/issues/91)). `.cu8`, `.cu16`, `.sc16`, `.fc32` and `.cf64` captures are listed as IQ recordings.
+- **Security updates.** Go 1.27.5 and updated dependencies fix the vulnerabilities reported in `net/http`, `encoding/json` and `golang.org/x/net`. Wails 2.17.6 brings Linux drag-and-drop and macOS crash fixes to the Workbench.
+
+### Images v1.6.0: reversing, web testing and Bluetooth tools
+
+The container images have their own version numbers. Images v1.6.0 came out with RF Swift v4.2.0, for x86_64 and ARM64; the RISC-V images stay at v1.5.0. Pull an image again to get it, for example `rfswift image pull -i reversing`.
+
+- **`reversing`**: [rev.ng](https://rev.ng), a whole-program decompiler (x86_64 only), and SageMath, now installed by default, for elliptic curves, lattices and other crypto work.
+- **`android`**: [Blutter](https://github.com/worawit/blutter), which recovers Dart symbols and the object pool from Flutter apps.
+- **`network`**: Open Suite, a web testing suite built on the ZAP engine, and CVEDeck, an offline library of public vulnerabilities, exploits and patches (both x86_64 only).
+- **`bluetooth`**: Mirage 1.3 from [PentHertz/mirage2](https://github.com/PentHertz/mirage2), ported to current Python and scapy. Tab completion works again.
+- **`sdr_hacks`**: fpv_capture v0.2, with colour PAL/NTSC video on the AntSDR E200 and E310.
+- **`sdr_full`**: QRadioLink builds again after its move to Qt 6.
+- **Every image**: gmpy2, fast big-integer arithmetic for crypto scripts.
+
+Commands and supported architectures are in the [list of tools](/docs/guide/list-of-tools/).
 
 ### v4.1.1: Qubes OS, rootful Podman, SELinux and a safer update
 
