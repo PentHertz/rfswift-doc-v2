@@ -244,10 +244,10 @@
 </nav>
 
     <header class="doc-head">
-      <h1>What&#39;s new in v4.0 &#34;Nucleus&#34;</h1><p class="doc-lead">The Nix engine, the Workbench, the remote agent, a resource-first CLI, built-in audits and native installers.</p><p class="doc-meta">9 min read · Updated December 2, 2026</p>
+      <h1>What&#39;s new in v4.0 &#34;Nucleus&#34;</h1><p class="doc-lead">The Nix engine, the Workbench, the remote agent, a resource-first CLI, built-in audits and native installers.</p><p class="doc-meta">12 min read · Updated December 31, 2026</p>
     </header>
     <div class="prose">
-      <p>RF Swift v4.0 is the biggest change since the project started. The current release is <strong>v4.1.1</strong>; what the releases after v4.0.2 added is in <a href="#updates-since-v402">Updates since v4.0.2</a>. v4.0 adds:</p>
+      <p>RF Swift v4.0 is the biggest change since the project started. The current release is <strong>v4.2.0</strong>; what the releases after v4.0.2 added is in <a href="#updates-since-v402">Updates since v4.0.2</a>. v4.0 adds:</p>
 <ul>
 <li>a native <strong>Nix engine</strong> that runs the tool sets without containers;</li>
 <li>a desktop <strong>Workbench</strong> for assessments;</li>
@@ -270,6 +270,28 @@
 </ul>
 <h2 id="updates-since-v402">Updates since v4.0.2<a class="anchor" href="#updates-since-v402" aria-label="Link to this section"></a></h2>
 <p>Update with <code>rfswift update</code> (see <a href="/docs/commands/update/">update</a>). Newest first.</p>
+<h3 id="v420-a-more-capable-and-safer-workbench-agent">v4.2.0: a more capable and safer Workbench agent<a class="anchor" href="#v420-a-more-capable-and-safer-workbench-agent" aria-label="Link to this section"></a></h3>
+<ul>
+<li><strong>Long and interactive commands.</strong> An agent&rsquo;s commands run as background jobs: <code>execute_command</code> answers after <code>wait_seconds</code> (60 s by default) with the output so far and a job ID, and <code>job_output</code>, <code>cancel_job</code> and <code>list_jobs</code> follow it up. Interactive sessions (<code>session_start</code>, <code>session_send</code>, <code>session_close</code>) drive programs that keep a prompt, such as pm3, bluetoothctl, gatttool, serial consoles, OpenOCD and gdb. Esc in the coding-agent CLI now cancels the running call.</li>
+<li><strong>RF transmission gate and RF scope.</strong> Commands that transmit (SDR TX, replay, Wi-Fi/802.15.4/BLE injection, rogue access points, cellular base stations) are refused unless <strong>Allow commands that transmit RF</strong> is on, and each one has to be declared with its purpose. A per-mission <strong>RF scope</strong> sets the transmit bands and the in-scope and excluded addresses: the agent can read it, and the gate enforces it.</li>
+<li><strong>RF Swift skills and specialist agents.</strong> Connecting an agent writes the RF Swift skills (mission workflow, findings, SDR setup, spectrum survey, Wi-Fi, BLE, IoT radios, RFID/NFC, hardware interfaces, firmware, CAN, cellular lab, IoT device and EN 18031 assessments) and six specialist subagents into the mission, for Claude Code, OpenCode, Codex, Kimi Code and Mistral Vibe. See <a href="/docs/guide/ai-assistant/">AI assistant</a>.</li>
+<li><strong>Compliance mapping.</strong> Findings carry weakness classes mapped to EN 18031 (Radio Equipment Directive), ETSI EN 303 645, the OWASP IoT Top 10 and IEC 62443-4-2, shown in the finding editor and in the report&rsquo;s compliance table. The tables are not yet reviewed against the standard texts.</li>
+<li><strong>Agent findings are drafts</strong>, marked AI in the list, and an agent can no longer change a finding you wrote or edited.</li>
+<li><strong>Fixes.</strong> The installer no longer takes a host with pacman installed, such as Fedora with <code>arch-install-scripts</code>, for Arch (<a href="https://github.com/PentHertz/RF-Swift/issues/91" target="_blank" rel="noopener">#91</a>). <code>.cu8</code>, <code>.cu16</code>, <code>.sc16</code>, <code>.fc32</code> and <code>.cf64</code> captures are listed as IQ recordings.</li>
+<li><strong>Security updates.</strong> Go 1.27.5 and updated dependencies fix the vulnerabilities reported in <code>net/http</code>, <code>encoding/json</code> and <code>golang.org/x/net</code>. Wails 2.17.6 brings Linux drag-and-drop and macOS crash fixes to the Workbench.</li>
+</ul>
+<h3 id="images-v160-reversing-web-testing-and-bluetooth-tools">Images v1.6.0: reversing, web testing and Bluetooth tools<a class="anchor" href="#images-v160-reversing-web-testing-and-bluetooth-tools" aria-label="Link to this section"></a></h3>
+<p>The container images have their own version numbers. Images v1.6.0 came out with RF Swift v4.2.0, for x86_64 and ARM64; the RISC-V images stay at v1.5.0. Pull an image again to get it, for example <code>rfswift image pull -i reversing</code>.</p>
+<ul>
+<li><strong><code>reversing</code></strong>: <a href="https://rev.ng" target="_blank" rel="noopener">rev.ng</a>, a whole-program decompiler (x86_64 only), and SageMath, now installed by default, for elliptic curves, lattices and other crypto work.</li>
+<li><strong><code>android</code></strong>: <a href="https://github.com/worawit/blutter" target="_blank" rel="noopener">Blutter</a>, which recovers Dart symbols and the object pool from Flutter apps.</li>
+<li><strong><code>network</code></strong>: Open Suite, a web testing suite built on the ZAP engine, and CVEDeck, an offline library of public vulnerabilities, exploits and patches (both x86_64 only).</li>
+<li><strong><code>bluetooth</code></strong>: Mirage 1.3 from <a href="https://github.com/PentHertz/mirage2" target="_blank" rel="noopener">PentHertz/mirage2</a>, ported to current Python and scapy. Tab completion works again.</li>
+<li><strong><code>sdr_hacks</code></strong>: fpv_capture v0.2, with colour PAL/NTSC video on the AntSDR E200 and E310.</li>
+<li><strong><code>sdr_full</code></strong>: QRadioLink builds again after its move to Qt 6.</li>
+<li><strong>Every image</strong>: gmpy2, fast big-integer arithmetic for crypto scripts.</li>
+</ul>
+<p>Commands and supported architectures are in the <a href="/docs/guide/list-of-tools/">list of tools</a>.</p>
 <h3 id="v411-qubes-os-rootful-podman-selinux-and-a-safer-update">v4.1.1: Qubes OS, rootful Podman, SELinux and a safer update<a class="anchor" href="#v411-qubes-os-rootful-podman-selinux-and-a-safer-update" aria-label="Link to this section"></a></h3>
 <ul>
 <li><strong>Qubes OS.</strong> <code>rfswift host qubes</code> checks a qube for RF Swift, and <code>rfswift host qubes setup</code> fixes what it finds in one root script that it prints first: the virtual USB bus for devices attached from sys-usb, persistent engine storage and Nix store across AppVM restarts, rootful Podman and Docker access for the user, a working Nix daemon for a Determinate Nix template, and the RTL-SDR DVB-T driver blacklisted. <code>rfswift doctor</code> and the Workbench (<strong>Set up for Qubes</strong>) show the same checks. See <a href="/docs/guide/qubes-os/">Qubes OS</a>.</li>
@@ -422,6 +444,8 @@
   <ul>
     <li><a href="#updates-since-v402">Updates since v4.0.2</a>
       <ul>
+        <li><a href="#v420-a-more-capable-and-safer-workbench-agent">v4.2.0: a more capable and safer Workbench agent</a></li>
+        <li><a href="#images-v160-reversing-web-testing-and-bluetooth-tools">Images v1.6.0: reversing, web testing and Bluetooth tools</a></li>
         <li><a href="#v411-qubes-os-rootful-podman-selinux-and-a-safer-update">v4.1.1: Qubes OS, rootful Podman, SELinux and a safer update</a></li>
         <li><a href="#v405-workbench-polish">v4.0.5: Workbench polish</a></li>
         <li><a href="#v404-new-nix-environments-and-agents">v4.0.4: new Nix environments and agents</a></li>

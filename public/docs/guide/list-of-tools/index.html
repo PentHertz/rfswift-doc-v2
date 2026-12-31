@@ -244,7 +244,7 @@
 </nav>
 
     <header class="doc-head">
-      <h1>Included tools</h1><p class="doc-lead">Every tool in every RF Swift toolbox, the architectures it runs on, and how to add the ones that are not installed by default.</p><p class="doc-meta">Reference · 63 min read · Updated December 2, 2026</p>
+      <h1>Included tools</h1><p class="doc-lead">Every tool in every RF Swift toolbox, the architectures it runs on, and how to add the ones that are not installed by default.</p><p class="doc-meta">Reference · 63 min read · Updated December 31, 2026</p>
     </header>
     <div class="prose">
       <p>This page lists the tools inside each RF Swift toolbox (container image). It is a reference: you don&rsquo;t need to read it from top to bottom. If you are still choosing a toolbox, start with <a href="/docs/guide/list-of-images/">Choose a toolbox</a>.</p>
@@ -283,10 +283,12 @@
 <li><code>pycrc</code> writes C code for a CRC once you know its parameters, for example <code>pycrc --model crc-16-modbus --algorithm table-driven --generate c -o crc.c</code>.</li>
 </ul>
 </div>
-<div class="admonition admonition-info" role="note"><p class="admonition-title">Binary data helpers in any image</p><ul>
+<div class="admonition admonition-info" role="note"><p class="admonition-title">Binary data, crypto and PDF helpers in any image</p><ul>
 <li><code>ent</code> measures a file&rsquo;s entropy and randomness (<code>ent fw.bin</code>). Close to 8 bits per byte means compressed or encrypted data.</li>
 <li><a href="https://github.com/wader/fq" target="_blank" rel="noopener">fq</a> is jq for binary formats. It decodes ELF, pcap, protobuf, MessagePack, ZIP and about a hundred other formats into a tree you query with jq expressions: <code>fq . file</code>, <code>fq -d msgpack . blob</code>, <code>fq -i</code> for an interactive session.</li>
 <li><a href="https://github.com/hellman/xortool" target="_blank" rel="noopener">xortool</a> finds the key length and key of XOR-obfuscated data: <code>xortool -c 00 fw.bin</code> for binaries, <code>-c 20</code> for text. It writes the candidate plaintexts to <code>./xortool_out/</code>.</li>
+<li><a href="https://github.com/aleaxit/gmpy" target="_blank" rel="noopener">gmpy2</a> gives Python fast big-integer arithmetic for crypto scripts: <code>gmpy2.iroot(c, 3)</code> for a small-exponent RSA cube root, <code>gmpy2.invert</code>, <code>gmpy2.powmod</code>, <code>gmpy2.is_prime</code>.</li>
+<li><code>pdftotext</code> extracts the text of a PDF, such as a datasheet or a test report: <code>pdftotext -layout datasheet.pdf -</code>. <code>pdfinfo</code>, <code>pdfimages</code> and the other Poppler tools come with it.</li>
 </ul>
 </div>
 <h2 id="tools-by-image">Tools by image<a class="anchor" href="#tools-by-image" aria-label="Link to this section"></a></h2>
@@ -1706,7 +1708,7 @@ Most SDR tools are installed in standard system paths (<code>/usr/bin</code>, <c
 <td>Yes</td>
 <td>Yes</td>
 <td>qradiolink_soft_install</td>
-<td>No, (install manually)</td>
+<td>Yes</td>
 </tr>
       <tr><td>HydraSDR 433</td>
 <td>HydraSDR 433MHz ISM band toolkit</td>
@@ -1848,7 +1850,7 @@ Most SDR tools are installed in standard system paths (<code>/usr/bin</code>, <c
 <div class="admonition admonition-warning" role="note"><p><strong>GNU Radio 4 is a release candidate.</strong> Expect API churn: this image is for evaluating GR4, not for production flowgraphs. <strong>Studio has no login</strong> and can start flowgraphs, including ones that transmit with an attached SDR. Keep it on localhost or on networks you trust. Not yet available on RISC-V64; Studio needs amd64 or arm64.</p>
 </div>
 <h3 id="sdr-hacks">SDR hacks<a class="anchor" href="#sdr-hacks" aria-label="Link to this section"></a></h3>
-<p>The <code>sdr_hacks</code> image builds on <code>sdr_light</code> and turns hardware that was never sold as an SDR into one: MediaTek Wi-Fi dongles and routers, ESP32 boards and the Semtech LR2021. It also carries alternative SDR firmware: fpv_capture turns an AntSDR E200 or E310 into an analog FPV video scanner.</p>
+<p>The <code>sdr_hacks</code> image builds on <code>sdr_light</code> and turns hardware that was never sold as an SDR into one: MediaTek Wi-Fi dongles and routers, ESP32 boards and the Semtech LR2021. It also carries alternative SDR firmware: fpv_capture turns an AntSDR E200 or E310 into an analog FPV video scanner, in colour since images v1.6.0.</p>
 
 <div class="table-wrap">
   <table class="csv-table">
@@ -1918,7 +1920,7 @@ Most SDR tools are installed in standard system paths (<code>/usr/bin</code>, <c
 <td>Yes</td>
 </tr>
       <tr><td>fpv_capture (AntSDR FPV scanner)</td>
-<td>Analog FPV scanner firmware for the AntSDR E200 / E310 (PAL/NTSC detection and web UI on the board): release boot files for the SD card / host frame receiver / U220 PAL-NTSC test transmitter</td>
+<td>Analog FPV scanner firmware for the AntSDR E200 / E310 (colour PAL/NTSC and web UI on the board; v0.2): release boot files for the SD card / host frame receiver / U220 PAL-NTSC test transmitter</td>
 <td>fpv-receive | u220-fpv-tx | u220-fpv-gui | u220-fpv-generate | /rftools/sdr/fpv_capture/bootfiles</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -2103,7 +2105,7 @@ When using RFID tools, you need to ensure that your RFID reader device (typicall
 <td>Yes</td>
 </tr>
       <tr><td>mirage</td>
-<td>Modular framework for BLE security auditing with Python 3.10 venv</td>
+<td>Modular framework for BLE / Zigbee / ESB / IR security auditing (Mirage 1.3 from PentHertz/mirage2: Python 3.14 and current scapy)</td>
 <td>mirage</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -2268,9 +2270,9 @@ Bluetooth tools require the <code>NET_ADMIN</code> capability to function proper
 <div class="admonition admonition-info" role="note"><p><strong>Python Virtual Environments:</strong>
 Some Bluetooth tools run in isolated Python environments:</p>
 <ul>
-<li><strong>Mirage</strong>: Python 3.10 venv at <code>/opt/mirage-env/</code>, run with <code>mirage</code>. scapy is held at 2.5.0 there, because newer scapy renamed HCI commands that Mirage&rsquo;s BLE code uses</li>
+<li><strong>Mirage</strong>: venv at <code>/opt/mirage-env/</code> on the system Python 3.14, run with <code>mirage</code>. Since images v1.6.0 it is <a href="https://github.com/PentHertz/mirage2" target="_blank" rel="noopener">Mirage 1.3</a>, our port of RCayre&rsquo;s Mirage to current Python and scapy</li>
 <li><strong>Bluing</strong>: Python 3.10 venv at <code>/rftools/bluetooth/bluing/</code>, run with <code>bluing</code></li>
-<li>Both get Python 3.10 from <code>uv</code> on every architecture</li>
+<li>Bluing gets its Python 3.10 from <code>uv</code> on every architecture</li>
 </ul>
 <p><strong>New in v3.0.0:</strong> <strong>Caeruleus</strong>, a single Go binary covering the whole BLE assessment workflow on BlueZ (scan, GATT enumeration, read/write/notify, fuzzing and structured assessment with JSON/JSONL output), and <strong>BlueSploit</strong>, a Bluetooth exploitation framework. Both sit next to the existing <strong>WhisperPair</strong> exploit for CVE-2025-36911.</p>
 <p><strong>Tool Locations:</strong></p>
@@ -3440,13 +3442,13 @@ Open5GS requires MongoDB for subscriber database. The container includes:</p>
 <td>Yes</td>
 </tr>
       <tr><td>SageMath (passagemath)</td>
-<td>Computer algebra for crypto work (number theory / lattices / elliptic curves); opt-in (4 to 5 GB): cd /root/scripts &amp;&amp; ./entrypoint.sh sage_soft_install</td>
+<td>Computer algebra for crypto work: finite fields / elliptic curves / lattices (LLL) / Coppersmith small_roots (about 4 GB)</td>
 <td>sage | sage-python</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>No</td>
 <td>sage_soft_install</td>
-<td>No</td>
+<td>Yes</td>
 </tr>
       <tr><td>OFRAK</td>
 <td>Red Balloon&#39;s firmware unpack / analyse / modify / repack framework with a web GUI (ofrak gui --no-browser: http://127.0.0.1:8080)</td>
@@ -4239,6 +4241,24 @@ Open5GS requires MongoDB for subscriber database. The container includes:</p>
 <td>Yes</td>
 <td>Yes</td>
 <td>zaproxy_soft_install</td>
+<td>Yes</td>
+</tr>
+      <tr><td>Open Suite</td>
+<td>Proxy-first web testing suite on the ZAP engine: Proxy / Repeater / Intruder / Collaborator / Sequencer / Decoder / Comparer and a scanner (AGPL-3.0)</td>
+<td>opensuite</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>opensuite_soft_install</td>
+<td>Yes</td>
+</tr>
+      <tr><td>CVEDeck</td>
+<td>Offline library of public vulnerabilities / exploits / patches (NVD / KEV / EPSS / Exploit-DB / Metasploit / nuclei / ATT&amp;CK / Vulhub) with an optional AI assistant; feeds download on first start (about 0.7 GB)</td>
+<td>cvedeck</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>cvedeck_soft_install</td>
 <td>Yes</td>
 </tr>
       <tr><td>hashID</td>
